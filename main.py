@@ -5,15 +5,15 @@ import shutil
 from pathlib import Path
 from urllib.parse import urlparse, urlunparse
 
-# Configuration
-CV_CONFIG = {
-    "en": os.getenv("CV_URL_EN"),
-    "pl": os.getenv("CV_URL_PL")
+# --- 1. CONFIGURATION (Generalized) ---
+DOC_CONFIG = {
+    "Doc_1": os.getenv("URL_DOC_1"),
+    "Doc_2": os.getenv("URL_DOC_2")
 }
 
-FINAL_DIR = os.getenv("CV_FINAL_DIR")
-TEMP_DIR = os.getenv("CV_TEMP_DIR")
-BASE_NAME = os.getenv("CV_BASE_NAME")
+FINAL_DIR = os.getenv("SYNC_FINAL_DIR")
+TEMP_DIR = os.getenv("SYNC_TEMP_DIR")
+BASE_NAME = os.getenv("SYNC_BASE_NAME")
 
 # Core Logic
 def get_direct_download_url(url):
@@ -53,8 +53,7 @@ def convert_to_pdf(input_path, output_dir):
     ], capture_output=True, text=True)
 
     if result.returncode != 0:
-        # Help identify if the file is actually a Word doc or just an error page
-        print(f"❌ LibreOffice Error: {result.stderr}")
+        print(f"❌ Conversion Error: {result.stderr}")
         raise subprocess.CalledProcessError(result.returncode, result.args)
 
 def finalize_build(staging, production):
@@ -70,8 +69,8 @@ def finalize_build(staging, production):
 
 # Orchestrator
 def main():
-    if not all([CV_CONFIG["en"], CV_CONFIG["pl"], FINAL_DIR, TEMP_DIR, BASE_NAME]):
-        print("❌ Error: Missing environment variables. Please check your .env file.")
+    if not all([DOC_CONFIG["Doc_1"], DOC_CONFIG["Doc_2"], FINAL_DIR, TEMP_DIR, BASE_NAME]):
+        print("❌ Error: Missing environment variables. Please check your .env file via the launcher.")
         return
 
     try:
@@ -80,19 +79,19 @@ def main():
 
         clean_and_prep(abs_temp)
         
-        for lang, url in CV_CONFIG.items():
-            print(f"\n--- Processing [{lang.upper()}] ---")
-            docx_path = os.path.join(abs_temp, f"{BASE_NAME}_{lang}.docx")
+        for label, url in DOC_CONFIG.items():
+            print(f"\n--- Synchronizing [{label.replace('_', ' ').upper()}] ---")
+            docx_path = os.path.join(abs_temp, f"{BASE_NAME}_{label}.docx")
             
             download_file(url, docx_path)
             convert_to_pdf(docx_path, abs_temp)
-            print(f"  ✅ Done with {lang}")
+            print(f"  ✅ {label} processed successfully.")
 
         finalize_build(abs_temp, abs_final)
 
     except Exception as e:
-        print(f"\n❌ BUILD FAILED: {e}")
-        print("⚠️ Rollback: Production folder was not modified.")
+        print(f"\n❌ PIPELINE FAILED: {e}")
+        print("⚠️ Rollback: Production directory was not modified.")
 
 if __name__ == "__main__":
     main()

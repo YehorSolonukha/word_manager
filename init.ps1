@@ -1,9 +1,10 @@
 $envFile = ".env"
-$requiredKeys = @("CV_URL_EN", "CV_URL_PL", "CV_BASE_NAME", "CV_FINAL_DIR", "CV_TEMP_DIR")
+# Updated keys to be more general
+$requiredKeys = @("URL_DOC_1", "URL_DOC_2", "SYNC_BASE_NAME", "SYNC_FINAL_DIR", "SYNC_TEMP_DIR")
 
 # 1. Create .env if it doesn't exist
 if (-not (Test-Path $envFile)) {
-    Write-Host " .env file not found. Starting setup..." -ForegroundColor Yellow
+    Write-Host "⚠️ Configuration file (.env) not found. Initializing setup..." -ForegroundColor Yellow
     New-Item -Path $envFile -ItemType File | Out-Null
 }
 
