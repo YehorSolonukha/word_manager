@@ -1,5 +1,5 @@
 ## CV Automator: Word to PDF
-An automation tool for fetching, converting, and organizing Word-based CVs. Designed to eliminate manual document management
+An automation tool for fetching, converting, and organizing Word documents. Designed to eliminate manual document management
 
 ## 📋 Prerequisites
 1. **Python 3.x** and the `requests` library.
