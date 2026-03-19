@@ -28,8 +28,8 @@ The script will:
 
 
 ## 🏗 Workflow Logic
-1. **Prepare**: The CV_TEMP_DIR is wiped to ensure a fresh build.
+1. **Prepare**: The SYNC_TEMP_DIR is wiped to ensure a fresh build.
 2. **Sanitize URLs**: The URLs are stripped of clutter and forced to ?download=1.
 3. **Download**: .docx files are pulled into the staging area.
 4. **Convert**: soffice converts Word files to PDF.
-5. **Update**: If all steps succeed, the existing CV_FINAL_DIR is replaced by the staging folder.
+5. **Update**: If all steps succeed, the existing SYNC_FINAL_DIR is replaced by the staging folder.
