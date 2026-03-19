@@ -1,4 +1,4 @@
-## CV Automator: Word to PDF
+## Word manager
 An automation tool for fetching, converting, and organizing Word documents. Designed to eliminate manual document management
 
 ## 📋 Prerequisites
